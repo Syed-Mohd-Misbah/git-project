@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101322">
-  <meta name="description" content="A little hello from a bright new page.">
-  <title>Hi My Name Is Misbah</title>
+  <meta name="description" content="Meet Misbah, learn a little about the page, and get in touch.">
+  <title>Hi, I'm Misbah</title>
   <style>
     :root {
       color-scheme: dark;
@@ -14,49 +14,93 @@
       text-rendering: optimizeLegibility;
       --ink: #f8f7ff;
       --muted: #b7b5ca;
-      --line: rgba(255, 255, 255, .15);
+      --line: rgba(255, 255, 255, .14);
+      --purple: #c6baff;
+      --mint: #74eee0;
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 
     body {
       min-height: 100vh;
       margin: 0;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
+      overflow-x: hidden;
       color: var(--ink);
       background:
-        radial-gradient(ellipse at 18% 18%, rgba(107, 80, 255, .30), transparent 38%),
-        radial-gradient(ellipse at 82% 75%, rgba(18, 201, 190, .18), transparent 35%),
+        radial-gradient(ellipse at 18% 10%, rgba(107, 80, 255, .24), transparent 35rem),
+        radial-gradient(ellipse at 84% 60%, rgba(18, 201, 190, .14), transparent 34rem),
         #101322;
     }
 
     .glow {
       position: fixed;
+      z-index: -1;
       width: 25rem;
       aspect-ratio: 1;
       border-radius: 50%;
       background: linear-gradient(135deg, #9868ff, #45ded0);
       filter: blur(110px);
-      opacity: .16;
+      opacity: .13;
       pointer-events: none;
       animation: drift 12s ease-in-out infinite alternate;
     }
-
     .glow.one { top: -15rem; left: -8rem; }
     .glow.two { right: -12rem; bottom: -18rem; animation-delay: -5s; }
 
-    main {
-      position: relative;
-      width: min(90vw, 760px);
-      padding: clamp(2.25rem, 7vw, 5.5rem) clamp(1.5rem, 8vw, 6rem);
+    .topbar {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(100% - 2rem, 1100px);
+      min-height: 4.5rem;
+      margin: 0 auto;
+      border-bottom: 1px solid rgba(255,255,255,.09);
+      background: rgba(16, 19, 34, .78);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      color: var(--ink);
+      font-size: .95rem;
+      font-weight: 750;
+      letter-spacing: -.025em;
+      text-decoration: none;
+    }
+    .brand span { color: var(--mint); }
+    nav { display: flex; gap: clamp(1rem, 4vw, 2.25rem); }
+    nav a {
+      color: var(--muted);
+      font-size: .88rem;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    nav a:hover, nav a:focus-visible { color: var(--mint); }
+
+    main { width: min(100% - 2rem, 1100px); margin: 0 auto; }
+    section { scroll-margin-top: 6rem; }
+
+    .hero {
+      display: grid;
+      min-height: min(790px, calc(100svh - 4.5rem));
+      place-items: center;
+      padding: 5rem 0 6rem;
       text-align: center;
+    }
+
+    .hero-card, .panel {
       border: 1px solid var(--line);
       border-radius: 2rem;
-      background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
-      box-shadow: 0 30px 100px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255,255,255,.08);
+      background: linear-gradient(145deg, rgba(255,255,255,.085), rgba(255,255,255,.025));
+      box-shadow: 0 30px 100px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255,255,255,.07);
       backdrop-filter: blur(18px);
+    }
+    .hero-card {
+      width: min(100%, 800px);
+      padding: clamp(2.25rem, 7vw, 5.5rem) clamp(1.5rem, 8vw, 6rem);
       animation: arrive .9s cubic-bezier(.2,.8,.2,1) both;
     }
 
@@ -72,16 +116,14 @@
       box-shadow: 0 8px 30px rgba(132, 104, 255, .22);
       font-size: 1.5rem;
     }
-
     .eyebrow {
       margin: 0 0 .85rem;
-      color: #c6baff;
+      color: var(--purple);
       font-size: .75rem;
       font-weight: 700;
       letter-spacing: .22em;
       text-transform: uppercase;
     }
-
     h1 {
       margin: 0;
       font-size: clamp(3rem, 9vw, 6rem);
@@ -89,7 +131,6 @@
       letter-spacing: -.075em;
       line-height: .98;
     }
-
     h1 span {
       display: block;
       padding-bottom: .1em;
@@ -97,31 +138,117 @@
       background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-
     .message {
-      max-width: 28rem;
+      max-width: 34rem;
       margin: 1.5rem auto 0;
       color: var(--muted);
       font-size: clamp(1rem, 2.5vw, 1.15rem);
-      line-height: 1.75;
+      line-height: 1.8;
+    }
+    .button {
+      display: inline-flex;
+      min-height: 2.9rem;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      margin-top: 1.75rem;
+      padding: .8rem 1.2rem;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      background: linear-gradient(100deg, rgba(173,138,255,.27), rgba(105,229,215,.18));
+      color: var(--ink);
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 650;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .button:hover, .button:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,.38);
+      background: linear-gradient(100deg, rgba(173,138,255,.4), rgba(105,229,215,.28));
     }
 
-    .rule {
-      width: 3.25rem;
-      height: 2px;
-      margin: 2rem auto 0;
-      border-radius: 9px;
-      background: linear-gradient(90deg, #ad8aff, #69e5d7);
+    .content-section { padding: 4.5rem 0; }
+    .section-heading { margin-bottom: 1.6rem; }
+    h2 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      letter-spacing: -.055em;
     }
+    .section-heading p {
+      margin: .7rem 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .panel { padding: clamp(1.5rem, 5vw, 3rem); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(220px, .65fr);
+      gap: clamp(1.5rem, 5vw, 4rem);
+      align-items: center;
+    }
+    .about-copy p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .about-note {
+      padding: 1.5rem;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 1.35rem;
+      background: rgba(255,255,255,.035);
+    }
+    .about-note strong {
+      display: block;
+      margin-bottom: .6rem;
+      color: var(--mint);
+      font-size: .8rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .about-note span { color: var(--muted); line-height: 1.65; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      gap: clamp(2rem, 6vw, 5rem);
+      align-items: start;
+    }
+    .contact-intro p { color: var(--muted); line-height: 1.8; }
+    .contact-form { display: grid; gap: 1rem; }
+    .field { display: grid; gap: .5rem; }
+    label { color: #e8e6f6; font-size: .88rem; font-weight: 600; }
+    input, textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: .9rem;
+      outline: none;
+      background: rgba(7, 9, 20, .35);
+      color: var(--ink);
+      font: inherit;
+      padding: .9rem 1rem;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    input:focus, textarea:focus {
+      border-color: rgba(116,238,224,.62);
+      box-shadow: 0 0 0 3px rgba(116,238,224,.11);
+    }
+    textarea { min-height: 9rem; resize: vertical; }
+    .form-note { margin: 0; color: #918fa7; font-size: .78rem; line-height: 1.6; }
+    .contact-form .button { justify-self: start; margin-top: .2rem; }
 
     footer {
-      position: fixed;
-      right: 1rem;
-      bottom: 1.25rem;
-      left: 1rem;
-      color: rgba(232,230,246,.5);
-      font-size: .75rem;
-      letter-spacing: .06em;
+      width: min(100% - 2rem, 1100px);
+      margin: 2rem auto 0;
+      padding: 1.5rem 0 2rem;
+      border-top: 1px solid rgba(255,255,255,.09);
+      color: rgba(232,230,246,.54);
+      font-size: .78rem;
+      letter-spacing: .04em;
       text-align: center;
     }
 
@@ -129,26 +256,114 @@
       from { opacity: 0; transform: translateY(18px) scale(.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-
-    @keyframes drift {
-      to { transform: translate(3rem, 2rem) scale(1.12); }
+    @keyframes drift { to { transform: translate(3rem, 2rem) scale(1.12); } }
+    @media (max-width: 700px) {
+      .topbar { width: min(100% - 1.5rem, 1100px); }
+      main, footer { width: min(100% - 1.5rem, 1100px); }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .content-section { padding: 3rem 0; }
+      .hero { min-height: calc(100svh - 4.5rem); padding: 3rem 0 4rem; }
     }
-
+    @media (max-width: 420px) {
+      .brand { font-size: .84rem; }
+      nav { gap: .8rem; }
+      nav a { font-size: .8rem; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
 <body>
   <div class="glow one" aria-hidden="true"></div>
   <div class="glow two" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home">MISBAH<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
   <main>
-    <div class="sparkle" aria-hidden="true">✦</div>
-    <p class="eyebrow">A little something to start</p>
-    <h1>Hi<span>My<span>Name</span>Is<span>Misbah</span></h1>
-    <p class="message">A small page, a fresh beginning, and a whole world of possibilities ahead.</p>
-    <div class="rule" aria-hidden="true"></div>
+    <section class="hero" id="home" aria-labelledby="home-title">
+      <div class="hero-card">
+        <div class="sparkle" aria-hidden="true">&#10022;</div>
+        <p class="eyebrow">A little something to start</p>
+        <h1 id="home-title">Hi, I'm<span>Misbah</span></h1>
+        <p class="message">A small page, a fresh beginning, and a whole world of possibilities ahead. Scroll down to learn a little more.</p>
+        <a class="button" href="#about">Get to know me <span aria-hidden="true">&#8595;</span></a>
+      </div>
+    </section>
+
+    <section class="content-section" id="about" aria-labelledby="about-title">
+      <div class="section-heading">
+        <p class="eyebrow">A little about me</p>
+        <h2 id="about-title">About</h2>
+        <p>A quick introduction and a glimpse of what this page is about.</p>
+      </div>
+      <div class="panel about-grid">
+        <div class="about-copy">
+          <p>Hi, I'm Misbah. I enjoy exploring new ideas, learning as I go, and turning little sparks of inspiration into something of my own.</p>
+          <p>This page is a simple place to say hello, share a bit about myself, and make it easy to get in touch.</p>
+        </div>
+        <aside class="about-note">
+          <strong>Good things start small</strong>
+          <span>Thanks for stopping by. There's always room here for a new idea, a kind note, or a good conversation.</span>
+        </aside>
+      </div>
+    </section>
+
+    <section class="content-section" id="contact" aria-labelledby="contact-title">
+      <div class="section-heading">
+        <p class="eyebrow">Say hello</p>
+        <h2 id="contact-title">Contact</h2>
+        <p>Have a question or an idea? Send a little note.</p>
+      </div>
+      <div class="panel contact-grid">
+        <div class="contact-intro">
+          <h3>Let's start a conversation.</h3>
+          <p>Fill in the form and it will open a draft in your email app, ready for you to review and send.</p>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Your email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="message">Your message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button class="button" type="submit">Prepare email <span aria-hidden="true">&#8594;</span></button>
+          <p class="form-note">Your email app will open with the message prepared. Add the recipient's address before sending.</p>
+        </form>
+      </div>
+    </section>
   </main>
-  <footer>Made with a little ✨</footer>
+
+  <footer>Made with a little &#10024; <span aria-hidden="true">&middot;</span> <a href="#home" style="color:inherit">Back to top &#8593;</a></footer>
+
+  <script>
+    document.querySelector("#contact-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const subject = encodeURIComponent(`Hello from ${form.get("name")}`);
+      const body = encodeURIComponent(
+        `Name: ${form.get("name")}\nEmail: ${form.get("email")}\n\n${form.get("message")}`
+      );
+      window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    });
+  </script>
 </body>
 </html>
