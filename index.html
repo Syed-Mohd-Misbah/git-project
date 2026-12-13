@@ -241,6 +241,43 @@
     textarea { min-height: 9rem; resize: vertical; }
     .form-note { margin: 0; color: #918fa7; font-size: .78rem; line-height: 1.6; }
     .contact-form .button { justify-self: start; margin-top: .2rem; }
+    .contact-form .button:disabled { opacity: .65; cursor: wait; transform: none; }
+    .contact-status { margin: 0; color: var(--mint); font-size: .88rem; line-height: 1.6; }
+    .contact-status.error { color: #ffb3c4; }
+    .contact-status:empty { display: none; }
+
+    .rating-dialog {
+      width: min(410px, calc(100vw - 2rem));
+      max-width: none;
+      padding: 0;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 1.5rem;
+      background: #15182a;
+      color: var(--ink);
+      text-align: center;
+      box-shadow: 0 30px 100px rgba(0,0,0,.58);
+    }
+    .rating-dialog::backdrop { background: rgba(4,5,13,.78); backdrop-filter: blur(8px); }
+    .rating-dialog-inner { padding: 2rem 1.5rem; }
+    .rating-dialog-inner h2 { font-size: 1.65rem; }
+    .rating-dialog-inner p, .rating-card p { color: var(--muted); line-height: 1.6; }
+    .rating-dialog .button, .rating-card .button { margin-top: .25rem; }
+    .rating-stars { display: flex; justify-content: center; gap: .25rem; margin: 1rem 0; }
+    .rating-star { padding: .15rem .25rem; border: 0; background: transparent; color: #77778b; font-size: 2.15rem; line-height: 1; cursor: pointer; transition: color .15s, transform .15s; }
+    .rating-star:hover, .rating-star:focus-visible, .rating-star[aria-pressed="true"] { color: #f3c969; outline: none; }
+    .rating-star:hover { transform: translateY(-2px) scale(1.08); }
+    .rating-done:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+    .rating-status { min-height: 1.4rem; margin: .85rem 0 0; color: var(--mint); font-size: .85rem; }
+    .rating-status.error { color: #ffb3c4; }
+    .rating-widget { position: fixed; z-index: 8; right: 1.25rem; bottom: 1.25rem; }
+    .rating-widget-trigger { min-height: 2.75rem; margin: 0; padding: .7rem 1rem; border: 1px solid rgba(243,201,105,.3); border-radius: 999px; background: rgba(21,24,42,.94); color: #f3c969; font: inherit; font-size: .82rem; font-weight: 700; box-shadow: 0 10px 35px rgba(0,0,0,.32); cursor: pointer; backdrop-filter: blur(12px); }
+    .rating-widget-trigger:hover, .rating-widget-trigger:focus-visible { border-color: rgba(243,201,105,.65); outline: none; }
+    .rating-card { position: absolute; right: 0; bottom: calc(100% + .75rem); width: min(290px, calc(100vw - 2rem)); padding: 1.15rem; border: 1px solid var(--line); border-radius: 1.1rem; background: #15182a; box-shadow: 0 20px 65px rgba(0,0,0,.48); text-align: center; }
+    .rating-card[hidden] { display: none; }
+    .rating-card p { margin: .15rem 0 .5rem; font-size: .88rem; }
+    .rating-card .rating-stars { margin: .65rem 0 1rem; }
+    .rating-card .rating-star { font-size: 1.8rem; }
+    .rating-card .button { min-height: 2.55rem; padding: .6rem 1rem; }
 
     .tools-grid {
       display: grid;
@@ -563,7 +600,7 @@
       <div class="panel contact-grid">
         <div class="contact-intro">
           <h3>Let's start a conversation.</h3>
-          <p>Fill in the form and it will open a draft in your email app, ready for you to review and send.</p>
+          <p>Have a question or want to work together? Send a message directly and I'll get back to you soon.</p>
         </div>
         <form class="contact-form" id="contact-form">
           <div class="field">
@@ -578,24 +615,209 @@
             <label for="message">Your message</label>
             <textarea id="message" name="message" required></textarea>
           </div>
-          <button class="button" type="submit">Prepare email <span aria-hidden="true">&#8594;</span></button>
-          <p class="form-note">Your email app will open with the message prepared. Add the recipient's address before sending.</p>
+          <button class="button" id="contact-submit" type="submit">Send Message <span aria-hidden="true">&#8594;</span></button>
+          <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
 
+  <dialog class="rating-dialog" id="rating-dialog" aria-labelledby="rating-dialog-title">
+    <div class="rating-dialog-inner">
+      <p class="eyebrow">Quick feedback</p>
+      <h2 id="rating-dialog-title">How was your experience?</h2>
+      <p>Choose a rating from 1 to 5 stars.</p>
+      <div class="rating-stars" id="popup-rating-stars" aria-label="Choose a rating"></div>
+      <button class="button rating-done" id="popup-rating-done" type="button" disabled>Done</button>
+      <p class="rating-status" id="popup-rating-status" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
   <footer>Made with a little &#10024; <span aria-hidden="true">&middot;</span> <a href="#home" style="color:inherit">Back to top &#8593;</a></footer>
 
+  <div class="rating-widget" id="rating-widget">
+    <div class="rating-card" id="rating-card" hidden>
+      <p>How would you rate this site?</p>
+      <div class="rating-stars" id="widget-rating-stars" aria-label="Choose a rating"></div>
+      <button class="button rating-done" id="widget-rating-done" type="button" disabled>Done</button>
+      <p class="rating-status" id="widget-rating-status" role="status" aria-live="polite"></p>
+    </div>
+    <button class="rating-widget-trigger" id="rating-widget-trigger" type="button" aria-expanded="false" aria-controls="rating-card">★ Rate Site</button>
+  </div>
+
   <script>
-    document.querySelector("#contact-form").addEventListener("submit", (event) => {
+    const CONTACT_ENDPOINT = "https://script.google.com/macros/s/AKfycbwn9EwxFgvvjlq29cHBps2He1H-q1KsDNpLeU0rSriErbByjPIlqExDdHVeYTMYxtm4/exec";
+    const contactForm = document.querySelector("#contact-form");
+    const contactSubmit = document.querySelector("#contact-submit");
+    const contactStatus = document.querySelector("#contact-status");
+    const ratingDialog = document.querySelector("#rating-dialog");
+    const ratingCard = document.querySelector("#rating-card");
+    const ratingWidget = document.querySelector("#rating-widget");
+    const ratingWidgetTrigger = document.querySelector("#rating-widget-trigger");
+    const ratingSelections = { popup: 0, widget: 0 };
+    const autoRatingFlag = "misbah-rating-popup-shown";
+    const starGlyph = String.fromCharCode(9733);
+    let autoRatingAskedThisSession = false;
+    let averageRequestId = 0;
+
+    function buildRatingStars(container, kind, doneButton) {
+      for (let value = 1; value <= 5; value += 1) {
+        const star = document.createElement("button");
+        star.type = "button";
+        star.className = "rating-star";
+        star.textContent = starGlyph;
+        star.dataset.ratingValue = String(value);
+        star.setAttribute("aria-label", `${value} star${value === 1 ? "" : "s"}`);
+        star.setAttribute("aria-pressed", "false");
+        star.addEventListener("click", () => {
+          ratingSelections[kind] = value;
+          container.querySelectorAll(".rating-star").forEach((item) => item.setAttribute("aria-pressed", String(Number(item.dataset.ratingValue) <= value)));
+          doneButton.disabled = false;
+        });
+        container.append(star);
+      }
+    }
+
+    const popupDone = document.querySelector("#popup-rating-done");
+    const widgetDone = document.querySelector("#widget-rating-done");
+    const popupStars = document.querySelector("#popup-rating-stars");
+    const widgetStars = document.querySelector("#widget-rating-stars");
+    buildRatingStars(popupStars, "popup", popupDone);
+    buildRatingStars(widgetStars, "widget", widgetDone);
+
+    function alreadyAskedForAutoRating() {
+      try {
+        if (localStorage.getItem(autoRatingFlag) === "1") autoRatingAskedThisSession = true;
+      } catch {}
+      return autoRatingAskedThisSession;
+    }
+    function markAutoRatingAsked() {
+      autoRatingAskedThisSession = true;
+      try { localStorage.setItem(autoRatingFlag, "1"); } catch {}
+    }
+    function showAutoRatingPopup() {
+      if (alreadyAskedForAutoRating()) return;
+      markAutoRatingAsked();
+      ratingDialog.showModal();
+    }
+
+    function averageFrom(data) {
+      const root = data?.data ?? data?.stats ?? data?.result ?? data;
+      if (Array.isArray(root)) {
+        const values = root.map((item) => Number(typeof item === "object" ? item.rating : item)).filter((n) => Number.isFinite(n) && n >= 1 && n <= 5);
+        return values.length ? { average: values.reduce((a, b) => a + b, 0) / values.length, count: values.length } : null;
+      }
+      if (!root || typeof root !== "object") return null;
+      const average = Number(root.average ?? root.avg ?? root.averageRating ?? root.average_rating ?? root.ratingAverage);
+      const count = Number(root.count ?? root.total ?? root.totalRatings ?? root.ratingCount ?? root.responses);
+      if (Number.isFinite(average) && average >= 0 && average <= 5 && Number.isFinite(count) && count >= 0) return { average, count };
+      if (Array.isArray(root.ratings)) return averageFrom(root.ratings);
+      return null;
+    }
+    async function updateRatingAverage() {
+      const requestId = ++averageRequestId;
+      try {
+        const response = await fetch(CONTACT_ENDPOINT, { method: "GET", cache: "no-store" });
+        if (!response.ok) throw new Error("Ratings are unavailable");
+        const stats = averageFrom(await response.json());
+        if (requestId !== averageRequestId) return;
+        if (!stats || stats.count < 1) { ratingWidgetTrigger.innerHTML = "&#9733; Rate Site"; return; }
+        ratingWidgetTrigger.textContent = `${starGlyph} ${stats.average.toFixed(1)} (${Math.round(stats.count)}) · Rate`;
+      } catch {
+        if (requestId === averageRequestId) ratingWidgetTrigger.textContent = `${starGlyph} Rate Site`;
+      }
+    }
+
+    async function submitRating(kind) {
+      const popup = kind === "popup";
+      const status = document.querySelector(popup ? "#popup-rating-status" : "#widget-rating-status");
+      const done = popup ? popupDone : widgetDone;
+      const rating = ratingSelections[kind];
+      if (!rating) return;
+      done.disabled = true;
+      done.textContent = "Sending...";
+      status.classList.remove("error");
+      status.textContent = "Sending your rating...";
+      const formData = new FormData();
+      formData.append("type", "rating");
+      formData.append("rating", String(rating));
+      try {
+        await fetch(CONTACT_ENDPOINT, { method: "POST", mode: "no-cors", body: formData });
+        status.textContent = "Thanks for your rating!";
+        done.textContent = "Done";
+        void updateRatingAverage();
+        window.setTimeout(() => {
+          if (popup) ratingDialog.close();
+          else {
+            ratingCard.hidden = true;
+            ratingWidgetTrigger.setAttribute("aria-expanded", "false");
+            ratingSelections.widget = 0;
+            widgetStars.querySelectorAll(".rating-star").forEach((star) => star.setAttribute("aria-pressed", "false"));
+            widgetDone.disabled = true;
+            widgetDone.textContent = "Done";
+            document.querySelector("#widget-rating-status").textContent = "";
+          }
+        }, 2000);
+      } catch {
+        status.textContent = "Your rating couldn't be sent. Please try again.";
+        status.classList.add("error");
+        done.textContent = "Done";
+        done.disabled = false;
+      }
+    }
+
+    popupDone.addEventListener("click", () => submitRating("popup"));
+    widgetDone.addEventListener("click", () => submitRating("widget"));
+    ratingWidgetTrigger.addEventListener("click", () => {
+      ratingCard.hidden = !ratingCard.hidden;
+      ratingWidgetTrigger.setAttribute("aria-expanded", String(!ratingCard.hidden));
+      if (!ratingCard.hidden) widgetStars.querySelector("button")?.focus();
+    });
+    ratingDialog.addEventListener("close", () => {
+      ratingSelections.popup = 0;
+      popupStars.querySelectorAll(".rating-star").forEach((star) => star.setAttribute("aria-pressed", "false"));
+      popupDone.disabled = true;
+      popupDone.textContent = "Done";
+      document.querySelector("#popup-rating-status").textContent = "";
+    });
+    document.addEventListener("click", (event) => {
+      if (!ratingWidget.contains(event.target)) {
+        ratingCard.hidden = true;
+        ratingWidgetTrigger.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !ratingCard.hidden) {
+        ratingCard.hidden = true;
+        ratingWidgetTrigger.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    void updateRatingAverage();
+    contactForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-      const form = new FormData(event.currentTarget);
-      const subject = encodeURIComponent(`Hello from ${form.get("name")}`);
-      const body = encodeURIComponent(
-        `Name: ${form.get("name")}\nEmail: ${form.get("email")}\n\n${form.get("message")}`
-      );
-      window.location.href = `mailto:?subject=${subject}&body=${body}`;
+      contactStatus.classList.remove("error");
+      contactSubmit.disabled = true;
+      contactSubmit.textContent = "Sending…";
+      contactForm.setAttribute("aria-busy", "true");
+      contactStatus.textContent = "Sending your message…";
+      try {
+        await fetch(CONTACT_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          body: new FormData(contactForm)
+        });
+        contactForm.reset();
+        contactStatus.textContent = "Thanks for your message! I'll get back to you soon.";
+        showAutoRatingPopup();
+      } catch (error) {
+        contactStatus.textContent = "Your message couldn't be sent. Please try again.";
+        contactStatus.classList.add("error");
+      } finally {
+        contactSubmit.disabled = false;
+        contactSubmit.innerHTML = 'Send Message <span aria-hidden="true">&#8594;</span>';
+        contactForm.removeAttribute("aria-busy");
+      }
     });
 
     if (document.querySelector("#calc-expression")) {
