@@ -26,6 +26,7 @@
       min-height: 100vh;
       margin: 0;
       overflow-x: hidden;
+      isolation: isolate;
       color: var(--ink);
       background:
         radial-gradient(ellipse at 18% 10%, rgba(107, 80, 255, .24), transparent 35rem),
@@ -241,6 +242,213 @@
     .form-note { margin: 0; color: #918fa7; font-size: .78rem; line-height: 1.6; }
     .contact-form .button { justify-self: start; margin-top: .2rem; }
 
+    .tools-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+    .tool-card {
+      min-width: 0;
+      padding: clamp(1rem, 3vw, 1.5rem);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 1.4rem;
+      background: rgba(255,255,255,.035);
+    }
+    .tool-card h3 { margin: 0; font-size: 1.15rem; letter-spacing: -.025em; }
+    .tool-description { margin: .4rem 0 1rem; color: var(--muted); font-size: .85rem; line-height: 1.6; }
+    .calc-screen {
+      display: grid;
+      gap: .25rem;
+      min-height: 6.2rem;
+      margin-bottom: .8rem;
+      padding: .85rem 1rem;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 1rem;
+      background: rgba(5, 7, 17, .55);
+    }
+    .calc-history { min-height: 1.1rem; overflow: hidden; color: #918fa7; font-size: .75rem; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+    .calc-expression {
+      min-height: 2rem;
+      padding: .1rem 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      color: var(--ink);
+      font-size: clamp(1.2rem, 3vw, 1.65rem);
+      text-align: right;
+    }
+    .calc-expression:focus { border: 0; box-shadow: none; }
+    .calc-status { min-height: 1rem; color: var(--mint); font-size: .72rem; text-align: right; }
+    .calc-keys { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .45rem; }
+    .calc-key {
+      min-width: 0;
+      min-height: 2.7rem;
+      padding: .3rem .15rem;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: .75rem;
+      background: rgba(255,255,255,.055);
+      color: #e8e6f6;
+      font: inherit;
+      font-size: .88rem;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease, transform .15s ease;
+    }
+    .calc-key:hover, .calc-key:focus-visible { transform: translateY(-1px); border-color: rgba(116,238,224,.42); background: rgba(116,238,224,.11); outline: none; }
+    .calc-key.function { color: var(--purple); font-size: .79rem; }
+    .calc-key.operator { color: var(--mint); }
+    .calc-key.utility { color: #d4ccff; background: rgba(166,131,255,.12); }
+    .calc-key.equals { border-color: transparent; background: linear-gradient(110deg, rgba(166,131,255,.65), rgba(66,219,207,.45)); color: #fff; font-size: 1.1rem; }
+    .calculator-note { margin: .75rem 0 0; color: #918fa7; font-size: .72rem; line-height: 1.55; }
+
+    .clock-card { display: grid; justify-items: center; align-content: start; text-align: center; }
+    .clock-face {
+      position: relative;
+      width: clamp(220px, 28vw, 290px);
+      aspect-ratio: 1;
+      margin: 1.25rem auto 1.5rem;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.09), rgba(255,255,255,.015) 60%), rgba(7,9,20,.42);
+      box-shadow: inset 0 0 35px rgba(132,104,255,.11), 0 15px 45px rgba(0,0,0,.2);
+    }
+    .clock-mark {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 2px; height: 9px;
+      border-radius: 2px;
+      background: rgba(232,230,246,.48);
+      transform: translate(-50%, -50%) rotate(var(--rotation)) translateY(min(-93.5px, max(-11.9vw, -123px)));
+    }
+    .clock-mark.major { width: 3px; height: 13px; background: var(--mint); }
+    .clock-hand {
+      position: absolute;
+      z-index: 2;
+      bottom: 50%; left: 50%;
+      border-radius: 99px;
+      transform-origin: 50% 100%;
+      transform: translateX(-50%) rotate(0deg);
+    }
+    .clock-hand.hour { width: 6px; height: 24%; background: #f8f7ff; }
+    .clock-hand.minute { width: 4px; height: 34%; background: #c6baff; }
+    .clock-hand.second { z-index: 3; width: 2px; height: 38%; background: #74eee0; }
+    .clock-center {
+      position: absolute;
+      z-index: 4;
+      top: 50%; left: 50%;
+      width: 13px; height: 13px;
+      border: 3px solid #101322;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 14px rgba(116,238,224,.45);
+      transform: translate(-50%, -50%);
+    }
+    .digital-time {
+      color: var(--ink);
+      font-size: clamp(1.7rem, 4vw, 2.25rem);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      letter-spacing: .035em;
+    }
+    .digital-date, .clock-zone { color: var(--muted); font-size: .82rem; line-height: 1.6; }
+    .clock-zone { margin-top: .25rem; color: #918fa7; font-size: .72rem; }
+
+    .tool-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      width: min(100%, 620px);
+      margin: 0 0 2rem;
+      padding: 0 1rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: rgba(7, 9, 20, .4);
+      color: var(--mint);
+      font-size: 1.35rem;
+    }
+    .tool-search-wrap input { border: 0; background: transparent; box-shadow: none; }
+    .tool-search-wrap input:focus { border: 0; box-shadow: none; }
+    .tool-category { margin: 2rem 0 0; }
+    .tool-category h3 { margin: 0 0 1rem; color: var(--purple); font-size: 1.05rem; }
+    .tool-directory-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: .8rem; }
+    .tool-launch {
+      display: flex;
+      min-height: 102px;
+      align-items: flex-start;
+      gap: .85rem;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.02));
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .2s ease, transform .2s ease, background .2s ease;
+    }
+    .tool-launch:hover, .tool-launch:focus-visible { transform: translateY(-2px); border-color: rgba(116,238,224,.42); background: rgba(116,238,224,.07); outline: none; }
+    .tool-icon { display: grid; width: 2.45rem; height: 2.45rem; flex: 0 0 auto; place-items: center; border: 1px solid rgba(255,255,255,.1); border-radius: .8rem; background: rgba(166,131,255,.13); font-size: 1.2rem; }
+    .tool-launch strong { display: block; margin: .1rem 0 .3rem; font-size: .9rem; }
+    .tool-launch small { display: block; color: var(--muted); font-size: .75rem; line-height: 1.45; }
+    .tool-empty { padding: 1.5rem; border: 1px dashed var(--line); border-radius: 1rem; color: var(--muted); }
+    .tool-dialog {
+      width: min(900px, calc(100vw - 1.5rem));
+      max-width: none;
+      max-height: min(88vh, 900px);
+      padding: 0;
+      overflow: auto;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 1.5rem;
+      background: #15182a;
+      color: var(--ink);
+      box-shadow: 0 30px 120px rgba(0,0,0,.6);
+    }
+    .tool-dialog::backdrop { background: rgba(4, 5, 13, .78); backdrop-filter: blur(8px); }
+    .tool-dialog-head { position: sticky; z-index: 3; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem clamp(1rem, 4vw, 2rem); border-bottom: 1px solid var(--line); background: rgba(21,24,42,.96); backdrop-filter: blur(14px); }
+    .tool-dialog-head .eyebrow { margin-bottom: .3rem; font-size: .65rem; }
+    .tool-dialog-head h2 { font-size: clamp(1.25rem, 4vw, 1.8rem); }
+    .dialog-close { display: grid; width: 2.5rem; height: 2.5rem; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: rgba(255,255,255,.06); color: var(--ink); font-size: 1.5rem; cursor: pointer; }
+    .tool-dialog-content { padding: clamp(1rem, 4vw, 2rem); }
+    .tool-ui { display: grid; gap: 1rem; }
+    .tool-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: .85rem; align-items: end; }
+    .tool-field { display: grid; gap: .4rem; min-width: 0; }
+    .tool-field label { color: #d7d4e8; font-size: .8rem; }
+    .tool-field input, .tool-field select, .tool-field textarea, .tool-ui input, .tool-ui select, .tool-ui textarea {
+      width: 100%; min-height: 2.75rem; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: .75rem; background: rgba(6,8,18,.6); color: var(--ink); font: inherit;
+    }
+    .tool-ui textarea { min-height: 7rem; resize: vertical; }
+    .tool-ui input[type="checkbox"], .tool-ui input[type="radio"] { width: auto; min-height: 0; accent-color: #74eee0; }
+    .tool-actions { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+    .tool-actions .button, .tool-ui .button { margin-top: 0; }
+    .tool-result { min-height: 1.2rem; padding: .9rem 1rem; border: 1px solid rgba(116,238,224,.16); border-radius: .8rem; background: rgba(116,238,224,.06); color: var(--mint); line-height: 1.55; overflow-wrap: anywhere; }
+    .tool-muted { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.6; }
+    .tool-list { display: grid; gap: .55rem; padding: 0; margin: 0; list-style: none; }
+    .tool-list li { display: flex; gap: .65rem; align-items: center; padding: .75rem .85rem; border: 1px solid rgba(255,255,255,.09); border-radius: .75rem; background: rgba(255,255,255,.03); }
+    .tool-list li span { flex: 1; overflow-wrap: anywhere; }
+    .tool-list button { border: 0; background: none; color: #ef9dba; font: inherit; cursor: pointer; }
+    .tool-list li.done span { color: #85839b; text-decoration: line-through; }
+    .tool-output { padding: 1rem; border: 1px solid var(--line); border-radius: .8rem; background: rgba(5,7,17,.55); overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .tool-preview { max-width: 100%; max-height: 360px; border-radius: .85rem; object-fit: contain; }
+    .clock-face { width: min(260px, 68vw); }
+    .clock-mark { transform: translate(-50%, -50%) rotate(var(--rotation)) translateY(max(-32.3vw, -111px)); }
+    .tool-clock-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; text-align: center; }
+    .tool-timer { font-size: clamp(2.5rem, 9vw, 5rem); font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: -.05em; text-align: center; }
+    .tool-canvas { display: block; width: 100%; max-height: 65vh; border: 1px solid var(--line); border-radius: .8rem; background: #fff; touch-action: none; }
+    .wheel-canvas { display: block; width: min(100%, 420px); aspect-ratio: 1; margin: 0 auto; transition: transform 4s cubic-bezier(.12,.75,.18,1); }
+    .wheel-wrap { position: relative; width: min(100%, 420px); margin: auto; }
+    .wheel-pointer { position: absolute; z-index: 1; top: -2px; left: 50%; color: #ff9dba; font-size: 2rem; transform: translateX(-50%); }
+    .game-board { display: grid; grid-template-columns: repeat(4, minmax(50px, 90px)); justify-content: center; gap: .55rem; }
+    .game-cell { aspect-ratio: 1; border: 1px solid var(--line); border-radius: .8rem; background: rgba(255,255,255,.06); color: var(--ink); font-size: 1.8rem; cursor: pointer; }
+    .game-cell:disabled { cursor: default; }
+    .flashcard { min-height: 180px; display: grid; place-items: center; padding: 2rem; border: 1px solid var(--line); border-radius: 1rem; background: rgba(166,131,255,.09); font-size: 1.25rem; text-align: center; cursor: pointer; }
+    .meter { height: .5rem; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,.1); }
+    .meter span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#ff879f,#ffd166,#74eee0); transition: width .2s; }
+    .color-preview { min-height: 90px; border: 1px solid var(--line); border-radius: .8rem; }
+    .markdown-preview h1, .markdown-preview h2, .markdown-preview h3 { margin: .8rem 0 .35rem; }
+    .markdown-preview p { color: var(--muted); line-height: 1.65; }
+    .markdown-preview code { padding: .1rem .3rem; border-radius: .3rem; background: rgba(255,255,255,.1); }
+    .tool-checkboxes { display: flex; flex-wrap: wrap; gap: .9rem; }
+    .tool-checkboxes label { display: inline-flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .82rem; }
+
     footer {
       width: min(100% - 2rem, 1100px);
       margin: 2rem auto 0;
@@ -260,8 +468,11 @@
     @media (max-width: 700px) {
       .topbar { width: min(100% - 1.5rem, 1100px); }
       main, footer { width: min(100% - 1.5rem, 1100px); }
-      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .about-grid, .contact-grid, .tools-grid { grid-template-columns: 1fr; }
+      .clock-face { width: min(76vw, 290px); }
+      .clock-mark { transform: translate(-50%, -50%) rotate(var(--rotation)) translateY(max(-32.3vw, -123px)); }
       .content-section { padding: 3rem 0; }
+      .tool-dialog { max-height: 92vh; }
       .hero { min-height: calc(100svh - 4.5rem); padding: 3rem 0 4rem; }
     }
     @media (max-width: 420px) {
@@ -288,6 +499,7 @@
     <nav aria-label="Main navigation">
       <a href="#home">Home</a>
       <a href="#about">About</a>
+      <a href="#tools">Tools</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -320,6 +532,27 @@
         </aside>
       </div>
     </section>
+
+    <section class="content-section" id="tools" aria-labelledby="tools-title">
+      <div class="section-heading">
+        <p class="eyebrow">A handy little toolbox</p>
+        <h2 id="tools-title">Tools</h2>
+        <p>Search the collection or browse by category. Each tool runs right here in your browser.</p>
+      </div>
+      <label class="tool-search-wrap" for="tool-search">
+        <span aria-hidden="true">⌕</span>
+        <input id="tool-search" type="search" placeholder="Search 28 tools…" autocomplete="off">
+      </label>
+      <div id="tool-categories" class="tool-categories" aria-live="polite"></div>
+    </section>
+
+    <dialog class="tool-dialog" id="tool-dialog" aria-labelledby="tool-dialog-title">
+      <div class="tool-dialog-head">
+        <div><p class="eyebrow" id="tool-dialog-category"></p><h2 id="tool-dialog-title"></h2></div>
+        <button class="dialog-close" id="tool-dialog-close" type="button" aria-label="Close tool">×</button>
+      </div>
+      <div class="tool-dialog-content" id="tool-dialog-content"></div>
+    </dialog>
 
     <section class="content-section" id="contact" aria-labelledby="contact-title">
       <div class="section-heading">
@@ -364,6 +597,236 @@
       );
       window.location.href = `mailto:?subject=${subject}&body=${body}`;
     });
+
+    if (document.querySelector("#calc-expression")) {
+    const expressionInput = document.querySelector("#calc-expression");
+    const calcHistory = document.querySelector("#calc-history");
+    const calcStatus = document.querySelector("#calc-status");
+    const angleButton = document.querySelector("#angle-mode");
+    let useDegrees = true;
+    let lastAnswer = 0;
+    let justSolved = false;
+
+    function tokenize(source) {
+      const tokens = [];
+      let position = 0;
+      while (position < source.length) {
+        if (!source.slice(position).trim()) break;
+        const match = source.slice(position).match(/^\s*(?:(\d+(?:\.\d*)?(?:e[+-]?\d+)?|\.\d+(?:e[+-]?\d+)?)|([a-zA-Z]+)|([()+\-*\/^!%]))/i);
+        if (!match) throw new Error("Invalid character");
+        position += match[0].length;
+        if (match[1] !== undefined) tokens.push({ type: "number", value: Number(match[1]) });
+        else if (match[2] !== undefined) tokens.push({ type: "name", value: match[2].toLowerCase() });
+        else tokens.push({ type: "symbol", value: match[3] });
+      }
+      return tokens;
+    }
+
+    function evaluateExpression(source) {
+      const tokens = tokenize(source);
+      let position = 0;
+      const peek = () => tokens[position];
+      const take = (value) => {
+        if (peek()?.value === value) { position += 1; return true; }
+        return false;
+      };
+      const requireClose = () => { if (!take(")")) throw new Error("Missing closing parenthesis"); };
+      const functions = new Set(["sin", "cos", "tan", "sqrt", "ln", "log", "abs"]);
+
+      function primary() {
+        const token = peek();
+        if (!token) throw new Error("Expected a value");
+        if (token.type === "number") { position += 1; return token.value; }
+        if (take("(")) {
+          const value = addSub();
+          requireClose();
+          return value;
+        }
+        if (token.type === "name") {
+          position += 1;
+          if (token.value === "pi") return Math.PI;
+          if (token.value === "e") return Math.E;
+          if (token.value === "ans") return lastAnswer;
+          if (!functions.has(token.value) || !take("(")) throw new Error("Use a function with parentheses");
+          const argument = addSub();
+          requireClose();
+          const angle = useDegrees ? argument * Math.PI / 180 : argument;
+          switch (token.value) {
+            case "sin": return Math.sin(angle);
+            case "cos": return Math.cos(angle);
+            case "tan": return Math.tan(angle);
+            case "sqrt": return Math.sqrt(argument);
+            case "ln": return Math.log(argument);
+            case "log": return Math.log10(argument);
+            case "abs": return Math.abs(argument);
+          }
+        }
+        throw new Error("Expected a value");
+      }
+
+      function postfix() {
+        let value = primary();
+        while (peek()?.value === "!" || peek()?.value === "%") {
+          if (take("%")) value /= 100;
+          else {
+            take("!");
+            if (!Number.isInteger(value) || value < 0 || value > 170) throw new Error("Factorial needs a whole number from 0 to 170");
+            let product = 1;
+            for (let n = 2; n <= value; n += 1) product *= n;
+            value = product;
+          }
+        }
+        return value;
+      }
+
+      function power() {
+        const base = postfix();
+        if (take("^")) return base ** unary();
+        return base;
+      }
+
+      function unary() {
+        if (take("+")) return unary();
+        if (take("-")) return -unary();
+        return power();
+      }
+
+      function startsValue(token) {
+        return token && (token.type === "number" || token.type === "name" || token.value === "(");
+      }
+
+      function multiplyDivide() {
+        let value = unary();
+        while (true) {
+          if (take("*")) value *= unary();
+          else if (take("/")) value /= unary();
+          else if (startsValue(peek())) value *= unary();
+          else break;
+        }
+        return value;
+      }
+
+      function addSub() {
+        let value = multiplyDivide();
+        while (true) {
+          if (take("+")) value += multiplyDivide();
+          else if (take("-")) value -= multiplyDivide();
+          else break;
+        }
+        return value;
+      }
+
+      if (!tokens.length) throw new Error("Enter an expression");
+      const result = addSub();
+      if (position !== tokens.length) throw new Error("Check the expression");
+      if (!Number.isFinite(result)) throw new Error("Result is not a finite number");
+      return result;
+    }
+
+    function formatResult(value) {
+      const rounded = Number(value.toPrecision(12));
+      return String(rounded);
+    }
+
+    function calculate() {
+      const source = expressionInput.value.trim();
+      try {
+        const answer = evaluateExpression(source);
+        calcHistory.textContent = `${source} =`;
+        expressionInput.value = formatResult(answer);
+        calcStatus.textContent = "Result";
+        lastAnswer = answer;
+        justSolved = true;
+      } catch (error) {
+        calcStatus.textContent = error.message;
+        justSolved = false;
+      }
+    }
+
+    document.querySelector(".calc-keys").addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      const action = button.dataset.action;
+      if (action === "clear") {
+        expressionInput.value = "";
+        calcHistory.textContent = "";
+        calcStatus.textContent = "Ready";
+        justSolved = false;
+      } else if (action === "delete") {
+        expressionInput.value = expressionInput.value.slice(0, -1);
+        calcStatus.textContent = "Ready";
+        justSolved = false;
+      } else if (action === "equals") {
+        calculate();
+      } else if (action === "angle") {
+        useDegrees = !useDegrees;
+        angleButton.textContent = useDegrees ? "DEG" : "RAD";
+        angleButton.setAttribute("aria-pressed", String(!useDegrees));
+        calcStatus.textContent = useDegrees ? "Degrees" : "Radians";
+      } else if (action === "square") {
+        expressionInput.value += "^2";
+        calcStatus.textContent = "Ready";
+        justSolved = false;
+      } else if (action === "sign") {
+        const current = expressionInput.value.trim();
+        expressionInput.value = current ? `-(${current})` : "-";
+        calcStatus.textContent = "Ready";
+        justSolved = false;
+      } else if (button.dataset.insert !== undefined) {
+        const value = button.dataset.insert;
+        if (justSolved && (/^(?:\d|\.|pi$|e$|ans$|[a-z]+\()/.test(value))) expressionInput.value = "";
+        expressionInput.value += value;
+        calcStatus.textContent = "Ready";
+        justSolved = false;
+      }
+      expressionInput.focus();
+    });
+
+    expressionInput.addEventListener("input", () => {
+      calcStatus.textContent = "Ready";
+      justSolved = false;
+    });
+    expressionInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") { event.preventDefault(); calculate(); }
+      if (event.key === "Escape") {
+        expressionInput.value = "";
+        calcHistory.textContent = "";
+        calcStatus.textContent = "Ready";
+        justSolved = false;
+      }
+    });
+
+    const clockFace = document.querySelector("#clock-face");
+    for (let index = 0; index < 12; index += 1) {
+      const mark = document.createElement("span");
+      mark.className = index % 3 === 0 ? "clock-mark major" : "clock-mark";
+      mark.style.setProperty("--rotation", `${index * 30}deg`);
+      mark.setAttribute("aria-hidden", "true");
+      clockFace.append(mark);
+    }
+
+    const timeFormat = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    const dateFormat = new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    document.querySelector("#clock-zone").textContent = timezone ? `Local time · ${timezone}` : "Local time";
+    function updateClock() {
+      const now = new Date();
+      const hours = now.getHours() % 12;
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
+      const milliseconds = now.getMilliseconds();
+      document.querySelector("#digital-time").textContent = timeFormat.format(now);
+      document.querySelector("#digital-time").dateTime = now.toISOString();
+      document.querySelector("#digital-date").textContent = dateFormat.format(now);
+      document.querySelector("#hour-hand").style.transform = `translateX(-50%) rotate(${hours * 30 + minutes * .5}deg)`;
+      document.querySelector("#minute-hand").style.transform = `translateX(-50%) rotate(${minutes * 6 + seconds * .1}deg)`;
+      document.querySelector("#second-hand").style.transform = `translateX(-50%) rotate(${seconds * 6 + milliseconds * .006}deg)`;
+      clockFace.setAttribute("aria-label", `Analog clock showing ${timeFormat.format(now)} local time`);
+    }
+    updateClock();
+    window.setInterval(updateClock, 250);
+    }
   </script>
+  <script src="tools.js"></script>
 </body>
 </html>
